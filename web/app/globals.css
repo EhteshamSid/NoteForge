@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- Noteforge theme tokens ---- */
+:root {
+  /* Light: dark violet + beige */
+  --bg: #f6f1e7;
+  --surface: #fcfaf5;
+  --border: #e5dfd3;
+  --fg: #0f0e12;
+  --muted: #6b6475;
+
+  --brand-600: #6d28d9;
+  --brand-700: #5b21b6;
+  --brand-50: #ede9fe;
+}
+:root.dark {
+  /* Dark: metallic black + dark violet */
+  --bg: #0c0d10;         /* metallic black */
+  --surface: #13151a;
+  --border: #262a33;
+  --fg: #edeaf7;
+  --muted: #a6a0b8;
+
+  --brand-600: #7c3aed;
+  --brand-700: #6d28d9;
+  --brand-50: rgba(124, 58, 237, 0.12);
+}
+
+/* Base colors for the whole site */
+html, body { background: var(--bg); color: var(--fg); }
+html { scroll-behavior: smooth; }
+
+:root { color-scheme: light; }
+:root.dark { color-scheme: dark; }
+
+/* --- animated gradient blobs --- */
+@keyframes blob {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(20px, -30px) scale(1.05); }
+  66%  { transform: translate(-15px, 10px) scale(0.97); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+.animate-blob { animation: blob 12s infinite; }
+.animation-delay-2000 { animation-delay: 2s; }
+.animation-delay-4000 { animation-delay: 4s; }
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob { animation: none; }
+}
+
+/* Make anchors inherit color and remove default underline (Preflight would do this, but enforce it) */
+a { color: inherit; text-decoration: none; }
+
+/* Better text selection */
+::selection { background: color-mix(in srgb, var(--brand-600) 35%, transparent); }
+
+/* Improve form element look across themes */
+:root { color-scheme: light; }
+:root.dark { color-scheme: dark; }
+
+::selection { 
+  background: color-mix(in srgb, var(--brand-600) 28%, var(--bg)); /* opaque */
+  color: var(--fg);
+}
+
+::-moz-selection {
+  background: color-mix(in srgb, var(--brand-600) 28%, var(--bg));
+  color: var(--fg);
+}
+
+:root { --header-h: 64px; }         /* default header height */
+@media (min-width: 768px) {
+  :root { --header-h: 72px; }       /* a bit taller on md+ if needed */
+}
