@@ -1,4 +1,5 @@
 import ThemeToggle from "@/components/ThemeToggle";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -44,12 +45,12 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <a
-              href="/register"
+              href="/notebook/demo"
               className="inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:opacity-90
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-600)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
               style={{ background: "linear-gradient(90deg, var(--brand-600), var(--brand-700))" }}
             >
-              Get started
+              Try a demo note
             </a>
           </div>
         </div>
@@ -88,7 +89,7 @@ export default function Home() {
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a
-            href="/register"
+            href="/login?next=/onboarding"
             className="inline-flex items-center justify-center rounded-2xl px-5 py-3 text-white shadow-sm transition active:scale-[0.99]
                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-600)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
             style={{ background: "linear-gradient(90deg, var(--brand-600), var(--brand-700))" }}
@@ -96,7 +97,7 @@ export default function Home() {
             Create your workspace
           </a>
           <a
-          href="/login"
+          href="/login?next=/dashboard"
           className="inline-flex items-center justify-center rounded-2xl border px-5 py-3 transition hover:opacity-90 active:scale-[0.99]
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-600)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
           style={{ borderColor: "var(--border)", color: "var(--fg)", background: "var(--surface)" }}
@@ -164,16 +165,16 @@ export default function Home() {
 
 function Feature({ title, desc }: { title: string; desc: string }) {
   return (
-    <div className="rounded-2xl border p-6 shadow-[0_1px_0_rgba(0,0,0,0.02),0_12px_28px_-18px_rgba(0,0,0,0.25)] 
-                bg-[var(--surface)] border-[var(--border)]">
-      {/* icon + title */}
+    <div className="rounded-2xl border p-6 shadow-[0_1px_0_rgba(0,0,0,0.02),0_12px_28px_-18px_rgba(0,0,0,0.25)]
+                    bg-[var(--surface)] border-[var(--border)]">
       <div className="mb-2 inline-flex items-center gap-2">
-        <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-white" style={{ background: "var(--brand-600)" }}>
+        <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-white"
+              style={{ background: "var(--brand-600)" }}>
           ★
         </span>
-        <h4 className="font-semibold text-[var(--fg)]">Real-time collaboration</h4>
+        <h4 className="font-semibold text-[var(--fg)]">{title}</h4>
       </div>
-      <p className="text-sm" style={{ color: "var(--muted)" }}>Live cursors, inline comments, and instant updates on every cell.</p>
+      <p className="text-sm" style={{ color: "var(--muted)" }}>{desc}</p>
     </div>
   );
 }
