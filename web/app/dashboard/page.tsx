@@ -13,20 +13,28 @@ export default function Dashboard() {
     if (localStorage.getItem("nf.auth") !== "1") router.replace("/login?next=/dashboard");
   }, [router]);
 
-  const resolvedSlug = useMemo(() => wsQP || localStorage.getItem("nf.lastWorkspace") || "personal", [wsQP]);
+  const resolvedSlug = useMemo(
+    () => wsQP || (typeof window !== "undefined" ? localStorage.getItem("nf.lastWorkspace") : null) || "personal",
+    [wsQP],
+  );
 
   useEffect(() => {
-    const raw = localStorage.getItem("nf.ws");
-    if (raw) {
-      const obj = JSON.parse(raw);
-      setWs(obj);
-      localStorage.setItem("nf.lastWorkspace", obj.slug);
-    } else {
-      // fallback if onboarding hasn't run yet
+    try {
+      const raw = localStorage.getItem("nf.ws");
+      if (raw) {
+        const obj = JSON.parse(raw);
+        setWs(obj);
+        localStorage.setItem("nf.lastWorkspace", obj.slug);
+      } else {
+        // fallback if onboarding hasn't run yet
+        const fallback = { name: "Personal", slug: "personal" };
+        setWs(fallback);
+        localStorage.setItem("nf.ws", JSON.stringify(fallback));
+        localStorage.setItem("nf.lastWorkspace", fallback.slug);
+      }
+    } catch {
       const fallback = { name: "Personal", slug: "personal" };
       setWs(fallback);
-      localStorage.setItem("nf.ws", JSON.stringify(fallback));
-      localStorage.setItem("nf.lastWorkspace", fallback.slug);
     }
   }, [resolvedSlug]);
 
