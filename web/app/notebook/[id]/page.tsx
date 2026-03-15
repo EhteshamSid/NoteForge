@@ -57,11 +57,11 @@ export default function NotebookPage() {
           onChange={(e) => setTitle(e.target.value)}
         />
         <a
-          href="/"
+          href="/dashboard"
           className="rounded-xl border px-3 py-2 text-sm hover:opacity-90
                      bg-[var(--surface)] border-[var(--border)] text-[var(--fg)]"
         >
-          Home
+          ← Dashboard
         </a>
       </div>
 
